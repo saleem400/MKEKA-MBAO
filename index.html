@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="sw">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <title>calculator ya Mkeka | FAISAL DECOR</title>
+  <style>
+    :root {
+      --primary: #3b82f6;
+      --primary-dark: #1e40af;
+      --whatsapp: #22c55e;
+      --whatsapp-dark: #16a34a;
+      --text-dark: #1e293b;
+      --text-muted: #475569;
+      --bg-light: #f8fafc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, sans-serif;
+      background: linear-gradient(135deg, var(--bg-light), #e2e8f0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 1rem;
+    }
+
+    .container {
+      background: #fff;
+      width: 100%;
+      max-width: 420px;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      padding: 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin: auto;
+      animation: fadeIn 0.4s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* BRANDING SECTION */
+    .brand {
+      text-align: center;
+      font-size: clamp(1.4rem, 5vw, 1.8rem);
+      font-weight: 800;
+      color: var(--primary-dark);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 0.3rem;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: clamp(1.4rem, 5vw, 1.6rem);
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    label {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 0.3rem;
+      display: block;
+    }
+
+    input {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 1rem;
+      margin-bottom: 0.75rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      display: block;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+    }
+
+    button, .action-btn {
+      width: 100%;
+      padding: 0.85rem;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease-in-out;
+      text-align: center;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    button {
+      background: var(--primary);
+      color: white;
+    }
+    button:hover {
+      background: var(--primary-dark);
+      transform: scale(1.02);
+    }
+
+    .call-btn {
+      background: var(--primary);
+      color: white;
+    }
+    .call-btn:hover {
+      background: var(--primary-dark);
+      transform: scale(1.02);
+    }
+
+    .wa-btn {
+      background: var(--whatsapp);
+      color: white;
+    }
+    .wa-btn:hover {
+      background: var(--whatsapp-dark);
+      transform: scale(1.02);
+    }
+
+    .result {
+      padding: 1rem;
+      background: #f1f5f9;
+      border-radius: 10px;
+      text-align: center;
+      font-weight: bold;
+      font-size: clamp(1rem, 4vw, 1.2rem);
+      color: var(--text-dark);
+      min-height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .note {
+      font-size: 0.85rem;
+      color: #64748b;
+      text-align: center;
+      margin-top: -0.3rem;
+    }
+
+    .contact-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    @media (min-width: 480px) {
+      .contact-buttons {
+        flex-direction: row;
+      }
+      .action-btn {
+        flex: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="brand">FAISAL DECOR</div>
+    <h1>MKEKA MBAO</h1>
+
+    <div>
+      <label for="length">Urefu wa Chumba (mita)</label>
+      <input type="number" id="length" placeholder="mfano: 10" min="0" step="0.01" />
+    </div>
+
+    <div>
+      <label for="width">Upana wa Chumba (mita)</label>
+      <input type="number" id="width" placeholder="mfano: 20" min="0" step="0.01" />
+    </div>
+
+    <button onclick="calculateCarpet()">🔢 Hesabu</button>
+
+    <div class="result" id="result">Weka vipimo ili kupata matokeo</div>
+    <p class="note">Upana wa mkeka ni <b>mita 2</b>. Matokeo yanaonyesha jumla ya mita unazohitaji kununua.</p>
+
+    <div class="contact-buttons">
+      <a href="tel:+255745454040" class="action-btn call-btn">📞 Piga Simu</a>
+      <a href="https://wa.me/255745454040" class="action-btn wa-btn" target="_blank">💬 Tuma WhatsApp</a>
+    </div>
+  </div>
+
+  <script>
+    function calculateCarpet() {
+      const length = parseFloat(document.getElementById('length').value);
+      const width = parseFloat(document.getElementById('width').value);
+      const resultEl = document.getElementById('result');
+
+      if (!length || !width || length <= 0 || width <= 0) {
+        resultEl.textContent = '⚠️ Tafadhali weka namba sahihi.';
+        resultEl.style.color = '#b91c1c';
+        return;
+      }
+
+      const area = length * width;
+      const carpetWidth = 2;
+      const requiredLength = area / carpetWidth;
+
+      resultEl.textContent = `✅ Unahitaji mita ${requiredLength.toFixed(2)} za mkeka.`;
+      resultEl.style.color = 'var(--text-dark)';
+    }
+  </script>
+</body>
+</html>
